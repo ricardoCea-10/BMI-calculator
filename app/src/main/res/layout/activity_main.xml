@@ -1,68 +1,93 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
     android:orientation="vertical"
     android:gravity="center_horizontal"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:padding="25dp">
 
     <ImageView
-        android:layout_width="100dp"
-        android:layout_height="100dp"/>
+        android:id="@+id/image_view_picture"
+        android:layout_width="120dp"
+        android:layout_height="120dp"
+        android:src="@drawable/main_picture_atlethic"/>
+
 
     <TextView
+        android:id="@+id/text_view_title"
+        android:layout_margin="10dp"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="BMI Calculator"/>
 
-    <LinearLayout
+    <RadioGroup
+        android:layout_margin="10dp"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:orientation="horizontal">
 
         <RadioButton
+            android:id="@+id/radio_button_male"
+            android:layout_margin="4dp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Male"/>
 
         <RadioButton
+            android:id="@+id/radio_button_female"
+            android:layout_margin="4dp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Female"/>
-
-
-    </LinearLayout>
+    </RadioGroup>
 
     <EditText
+        android:id="@+id/edit_text_age"
+        android:inputType="number"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Age"/>
 
     <LinearLayout
+        android:layout_margin="10dp"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:orientation="horizontal">
         <EditText
+            android:id="@+id/edit_text_feet"
+            android:inputType="number"
+            android:layout_margin="4dp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Feet"/>
         <EditText
+            android:id="@+id/edit_text_inches"
+            android:inputType="number"
+            android:layout_margin="4dp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Inches"/>
     </LinearLayout>
 
     <EditText
+        android:id="@+id/edit_text_weight"
+        android:inputType="number"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Weight (Kg)"/>
 
     <Button
+        android:id="@+id/button_calculate"
+        android:layout_margin="10dp"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Calculate BMI"/>
 
 
     <TextView
+        android:id="@+id/text_view_result"
+        android:layout_margin="20dp"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="TEST: 23.6 You are a healty weight"/>
