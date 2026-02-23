@@ -1,6 +1,7 @@
 package com.example.bmi_calculator_layoutapplication;
 
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.RadioButton;
@@ -27,7 +28,7 @@ public class MainActivity extends AppCompatActivity {
         });
 
         TextView resultText = findViewById(R.id.text_view_result);
-        resultText.setText("I am updating my TextView!! Woahhh!! I am programming in Java!!");
+        //resultText.setText("I am updating my TextView!! Woahhh!! I am programming in Java!!");
 
         RadioButton maleButton = findViewById(R.id.radio_button_male);
         RadioButton femaleButton = findViewById(R.id.radio_button_female);
@@ -39,6 +40,12 @@ public class MainActivity extends AppCompatActivity {
         EditText weightEditText = findViewById(R.id.edit_text_weight);
 
         Button calculateButton = findViewById(R.id.button_calculate);
+        calculateButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Toast.makeText(MainActivity.this, "Wow, Button Clicked!", Toast.LENGTH_LONG).show();
+            }
+        });
 
 
 
