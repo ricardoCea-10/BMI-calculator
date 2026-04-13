@@ -13,6 +13,8 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import java.text.DecimalFormat;
+
 public class MainActivity extends AppCompatActivity {
 
     // Class Variables; also are called 'Fields'.
@@ -55,19 +57,27 @@ public class MainActivity extends AppCompatActivity {
         calculateButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                calculateBMI();
+                double bmiResult = calculateBMI();
+
+                String ageText = ageEditText.getText().toString();
+                int age = Integer.parseInt(ageText);
+
+                if (age >= 18) {
+                    displayResult(bmiResult);
+                } else {
+                    displayGuidance(bmiResult);
+                }
+
             }
         });
     }
 
-    private void calculateBMI() {
-        String ageText = ageEditText.getText().toString();
+    private double calculateBMI() {
         String feetText = feetEditText.getText().toString();
         String inchesText = inchesEditText.getText().toString();
         String weightText = weightEditText.getText().toString();
 
         // Converting the number 'Strings' into 'int' variables
-        int age = Integer.parseInt(ageText);
         int feet = Integer.parseInt(feetText);
         int inches = Integer.parseInt(inchesText);
         int weight = Integer.parseInt(weightText);
@@ -77,11 +87,45 @@ public class MainActivity extends AppCompatActivity {
         double heightInMeters = totalInches * 0.0254;
         // BMI formula = weight in kg divided by height in meters squared:
         double bmi = weight / (heightInMeters * heightInMeters);
+        return bmi;
+    }
 
-        // We must convert the decimal/double value into a String for our TextView:
-        String bmiTextResult = String.valueOf(bmi);
+    private void displayResult(double bmi) {
+        DecimalFormat myDecimalFormatter = new DecimalFormat("0.00");
+        String bmiTextResult = myDecimalFormatter.format(bmi);
 
-        resultText.setText("BMI: " + bmiTextResult);
+        String fullResultString;
+        if (bmi < 18.5) {
+            // Display underweight message
+            fullResultString = bmiTextResult + " - You are underweight";
+        } else if (bmi > 25) {
+            // Display overweight message
+            fullResultString = bmiTextResult + " - You are overweight";
+        } else {
+            // Display healthy weight message
+            fullResultString = bmiTextResult + " - You are a healthy weight";
+        }
+        resultText.setText(fullResultString);
+    }
 
+    private void displayGuidance(double bmi) {
+        DecimalFormat myDecimalFormatter = new DecimalFormat("0.00");
+        String bmiTextResult = myDecimalFormatter.format(bmi);
+
+        String fullResultString;
+        if (maleButton.isChecked()) {
+            // Display boy message
+            fullResultString = bmiTextResult + " - As you are under 18, please consult " +
+                    "with your doctor for the healthy range for boys";
+        } else if (femaleButton.isChecked()) {
+            // display female message
+            fullResultString = bmiTextResult + " - As you are under 18, please consult " +
+                    "with your doctor for the healthy range for girls";
+        } else {
+            // Display general guidance message
+            fullResultString = bmiTextResult + " - As you are under 18, please consult " +
+                    "with your doctor for the healthy range";
+        }
+        resultText.setText(fullResultString);
     }
 }
